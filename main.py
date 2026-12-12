@@ -1,23 +1,25 @@
+"""The form remembers your maiden-name answer, not your forty minutes."""
+
+from pathlib import Path
 import os
 
-TEXT = (
+NOTICE = (
     "Your session has expired. The form remembers your middle name, "
     "your mother's maiden name, and nothing you actually typed."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
+def deliver_notice() -> None:
+    folder = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
     try:
-        os.chmod(out_dir, 0o755)
+        folder.chmod(0o755)
     except OSError:
         pass
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT)
-    os.chmod(path, 0o644)
+    page = folder / "entry.txt"
+    page.write_text(NOTICE, encoding="utf-8")
+    page.chmod(0o644)
 
 
 if __name__ == "__main__":
-    main()
+    deliver_notice()
