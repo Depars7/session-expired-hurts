@@ -1,8 +1,8 @@
 import os
 
 TEXT = (
-    "Session expired for your security. The hacker we stopped was you, "
-    "typing the last digit of your own card number."
+    "Your session has expired. The form remembers your middle name, "
+    "your mother's maiden name, and nothing you actually typed."
 )
 
 
